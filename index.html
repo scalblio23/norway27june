@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Purple Teeth Whitening Powder | SNOW®</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --purple: #7b5ea7;
+      --purple-light: #c9b8e8;
+      --purple-pale: #f5f0fc;
+      --purple-dark: #4a3570;
+      --white: #ffffff;
+      --off-white: #f9f9f9;
+      --gray-100: #f3f3f3;
+      --gray-200: #e8e8e8;
+      --gray-400: #b0b0b0;
+      --gray-600: #6b6b6b;
+      --gray-800: #2e2e2e;
+      --black: #111111;
+      --green: #3a8a5e;
+      --radius: 8px;
+      --font: 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    body {
+      font-family: var(--font);
+      color: var(--black);
+      background: var(--white);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ── ANNOUNCEMENT BAR ── */
+    .announcement-bar {
+      background: var(--purple);
+      color: var(--white);
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--black);
+    }
+    .logo span { color: var(--purple); }
+    nav { display: flex; gap: 28px; }
+    nav a { font-size: 14px; font-weight: 500; color: var(--gray-800); transition: color 0.2s; }
+    nav a:hover { color: var(--purple); }
+    .header-actions { display: flex; align-items: center; gap: 20px; }
+    .header-actions svg { width: 22px; height: 22px; cursor: pointer; color: var(--gray-800); }
+    .cart-btn {
+      background: var(--purple);
+      color: var(--white);
+      border: none;
+      padding: 9px 20px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.03em;
+      transition: background 0.2s;
+    }
+    .cart-btn:hover { background: var(--purple-dark); }
+
+    /* ── BREADCRUMB ── */
+    .breadcrumb {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      font-size: 12px;
+      color: var(--gray-600);
+    }
+    .breadcrumb span { margin: 0 6px; }
+
+    /* ── PRODUCT LAYOUT ── */
+    .product-section {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    /* ── GALLERY ── */
+    .gallery { position: sticky; top: 80px; }
+    .gallery-main {
+      background: var(--purple-pale);
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      position: relative;
+    }
+    .gallery-main .product-visual {
+      width: 65%;
+      aspect-ratio: 1;
+      background: linear-gradient(135deg, #9b6fcb 0%, #6a3fa5 50%, #3d1c7a 100%);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 20px 60px rgba(123,94,167,0.4);
+      position: relative;
+    }
+    .product-visual::after {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.25);
+    }
+    .product-visual-label {
+      color: white;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .product-visual-sub {
+      color: rgba(255,255,255,0.8);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+    .badge-viral {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: var(--purple);
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 50px;
+      letter-spacing: 0.05em;
+    }
+    .thumbs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .thumb {
+      background: var(--purple-pale);
+      border-radius: 10px;
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: border-color 0.2s;
+      overflow: hidden;
+    }
+    .thumb:first-child { border-color: var(--purple); }
+    .thumb:hover { border-color: var(--purple-light); }
+    .thumb-dot {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #9b6fcb, #6a3fa5);
+      border-radius: 50%;
+    }
+
+    /* ── PRODUCT INFO ── */
+    .product-info { padding-top: 8px; }
+
+    .brand-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--purple);
+      margin-bottom: 10px;
+    }
+    .product-title {
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--black);
+      margin-bottom: 12px;
+    }
+    .product-subtitle {
+      font-size: 15px;
+      color: var(--gray-600);
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+
+    /* Stars */
+    .reviews-summary {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .stars { color: #f5a623; font-size: 16px; letter-spacing: 1px; }
+    .review-count { font-size: 13px; color: var(--purple); font-weight: 600; text-decoration: underline; cursor: pointer; }
+
+    /* Tags */
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .tag {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--purple-pale);
+      color: var(--purple-dark);
+      border-radius: 50px;
+      padding: 5px 13px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .tag svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+    /* Price */
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .price-current {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--black);
+    }
+    .price-original {
+      font-size: 18px;
+      color: var(--gray-400);
+      text-decoration: line-through;
+    }
+    .price-badge {
+      background: #e8f7ee;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 50px;
+    }
+    .affirm-note {
+      font-size: 12px;
+      color: var(--gray-600);
+      margin-bottom: 24px;
+    }
+    .affirm-note strong { color: var(--black); }
+
+    /* Variants */
+    .option-label {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+      color: var(--gray-800);
+    }
+    .option-label span { font-weight: 400; color: var(--gray-600); text-transform: none; letter-spacing: 0; }
+    .variant-row { display: flex; gap: 10px; margin-bottom: 24px; flex-wrap: wrap; }
+    .variant-btn {
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: 2px solid var(--gray-200);
+      background: var(--white);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+    }
+    .variant-btn.active {
+      border-color: var(--purple);
+      background: var(--purple-pale);
+      color: var(--purple-dark);
+    }
+    .variant-btn .save-tag {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: var(--purple);
+      color: white;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 50px;
+    }
+
+    /* Subscribe / one-time */
+    .purchase-type-row { display: flex; gap: 10px; margin-bottom: 22px; }
+    .purchase-type-btn {
+      flex: 1;
+      padding: 14px 12px;
+      border-radius: 10px;
+      border: 2px solid var(--gray-200);
+      background: var(--white);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s;
+    }
+    .purchase-type-btn.active {
+      border-color: var(--purple);
+      background: var(--purple-pale);
+    }
+    .purchase-type-btn .pt-label { font-size: 13px; font-weight: 700; color: var(--black); margin-bottom: 2px; }
+    .purchase-type-btn .pt-sub { font-size: 11px; color: var(--gray-600); }
+    .purchase-type-btn.active .pt-label { color: var(--purple-dark); }
+    .purchase-type-btn .pt-badge {
+      display: inline-block;
+      background: var(--purple);
+      color: white;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 50px;
+      margin-bottom: 4px;
+    }
+
+    /* Add to cart */
+    .atc-btn {
+      width: 100%;
+      padding: 18px;
+      background: var(--purple);
+      color: var(--white);
+      border: none;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      transition: background 0.2s, transform 0.1s;
+      margin-bottom: 14px;
+    }
+    .atc-btn:hover { background: var(--purple-dark); }
+    .atc-btn:active { transform: scale(0.99); }
+
+    .buy-now-btn {
+      width: 100%;
+      padding: 18px;
+      background: var(--black);
+      color: var(--white);
+      border: none;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      transition: background 0.2s;
+      margin-bottom: 20px;
+    }
+    .buy-now-btn:hover { background: #333; }
+
+    .trust-row {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      padding: 16px 0;
+      border-top: 1px solid var(--gray-200);
+      border-bottom: 1px solid var(--gray-200);
+      margin-bottom: 24px;
+    }
+    .trust-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gray-600);
+      text-align: center;
+    }
+    .trust-item svg { width: 22px; height: 22px; color: var(--purple); }
+
+    /* Highlights */
+    .highlights { margin-bottom: 28px; }
+    .highlight-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .highlight-item:last-child { border-bottom: none; }
+    .highlight-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--purple-pale);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 18px;
+    }
+    .highlight-text h4 { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+    .highlight-text p { font-size: 13px; color: var(--gray-600); line-height: 1.5; }
+
+    /* ── HOW IT WORKS ── */
+    .section {
+      padding: 70px 24px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .section-label {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--purple);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .section-desc {
+      text-align: center;
+      font-size: 16px;
+      color: var(--gray-600);
+      max-width: 580px;
+      margin: 0 auto 50px;
+      line-height: 1.7;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+    .step-card {
+      background: var(--purple-pale);
+      border-radius: 16px;
+      padding: 32px 28px;
+      text-align: center;
+    }
+    .step-num {
+      width: 44px;
+      height: 44px;
+      background: var(--purple);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 800;
+      margin: 0 auto 18px;
+    }
+    .step-card h3 { font-size: 18px; font-weight: 800; margin-bottom: 10px; }
+    .step-card p { font-size: 14px; color: var(--gray-600); line-height: 1.65; }
+
+    /* ── COMPARE ── */
+    .compare-section {
+      background: var(--gray-100);
+      padding: 70px 24px;
+    }
+    .compare-inner { max-width: 900px; margin: 0 auto; }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 40px;
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+    .compare-table th, .compare-table td {
+      padding: 16px 20px;
+      text-align: center;
+      font-size: 14px;
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .compare-table th { font-weight: 800; font-size: 15px; background: var(--off-white); }
+    .compare-table th.snow-col { background: var(--purple); color: white; }
+    .compare-table td:first-child { text-align: left; font-weight: 600; color: var(--gray-800); }
+    .compare-table tr:last-child td { border-bottom: none; }
+    .check { color: var(--green); font-size: 18px; }
+    .cross { color: #e05252; font-size: 18px; }
+
+    /* ── INGREDIENTS ── */
+    .ingredients-section {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 70px 24px;
+    }
+    .ingredients-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start; }
+    .ingredients-list {
+      background: var(--purple-pale);
+      border-radius: 16px;
+      padding: 32px;
+    }
+    .ingredients-list h3 { font-size: 20px; font-weight: 800; margin-bottom: 18px; }
+    .ingredient-item {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--purple-light);
+      font-size: 13px;
+    }
+    .ingredient-item:last-child { border-bottom: none; }
+    .ingredient-item strong { display: block; font-weight: 700; color: var(--purple-dark); margin-bottom: 2px; }
+    .ingredient-item span { color: var(--gray-600); }
+    .key-ingredients h3 { font-size: 28px; font-weight: 800; margin-bottom: 8px; }
+    .key-ingredients p { color: var(--gray-600); font-size: 15px; line-height: 1.7; margin-bottom: 24px; }
+    .key-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 18px;
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+    .key-card-icon {
+      font-size: 28px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .key-card h4 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+    .key-card p { font-size: 13px; color: var(--gray-600); line-height: 1.55; }
+
+    /* ── REVIEWS ── */
+    .reviews-section {
+      background: var(--gray-100);
+      padding: 70px 24px;
+    }
+    .reviews-inner { max-width: 1280px; margin: 0 auto; }
+    .reviews-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .overall-score { display: flex; align-items: center; gap: 20px; }
+    .big-score { font-size: 72px; font-weight: 900; line-height: 1; color: var(--black); }
+    .score-details .stars { font-size: 22px; }
+    .score-details p { font-size: 14px; color: var(--gray-600); margin-top: 4px; }
+    .review-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .review-card {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    .review-card .stars { font-size: 14px; margin-bottom: 10px; }
+    .review-card h4 { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+    .review-card p { font-size: 14px; color: var(--gray-600); line-height: 1.6; margin-bottom: 14px; }
+    .reviewer { font-size: 12px; color: var(--gray-400); font-weight: 600; }
+    .verified { color: var(--green); font-size: 11px; font-weight: 700; margin-left: 6px; }
+
+    /* ── FAQ ── */
+    .faq-section { max-width: 800px; margin: 0 auto; padding: 70px 24px; }
+    .faq-item {
+      border-bottom: 1px solid var(--gray-200);
+      padding: 20px 0;
+    }
+    .faq-q {
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .faq-q::after { content: '+'; font-size: 22px; color: var(--purple); font-weight: 300; }
+    .faq-a { font-size: 14px; color: var(--gray-600); line-height: 1.7; margin-top: 12px; }
+
+    /* ── CTA BANNER ── */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--purple-dark) 0%, var(--purple) 100%);
+      padding: 70px 24px;
+      text-align: center;
+      color: white;
+    }
+    .cta-banner h2 { font-size: 40px; font-weight: 900; margin-bottom: 14px; line-height: 1.2; }
+    .cta-banner p { font-size: 17px; opacity: 0.85; margin-bottom: 32px; max-width: 520px; margin-left: auto; margin-right: auto; }
+    .cta-banner-btn {
+      display: inline-block;
+      background: white;
+      color: var(--purple-dark);
+      padding: 16px 40px;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s;
+    }
+    .cta-banner-btn:hover { transform: scale(1.03); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--black);
+      color: var(--gray-400);
+      padding: 50px 24px 28px;
+    }
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    .footer-brand .logo { color: var(--white); font-size: 24px; margin-bottom: 12px; display: block; }
+    .footer-brand p { font-size: 13px; line-height: 1.7; max-width: 260px; }
+    footer h4 { color: var(--white); font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 16px; }
+    footer ul { list-style: none; }
+    footer ul li { margin-bottom: 10px; }
+    footer ul li a { font-size: 13px; color: var(--gray-400); transition: color 0.2s; }
+    footer ul li a:hover { color: var(--white); }
+    .footer-bottom {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding-top: 24px;
+      border-top: 1px solid #2a2a2a;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .product-section { grid-template-columns: 1fr; gap: 32px; }
+      .gallery { position: static; }
+      .product-title { font-size: 26px; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .review-cards { grid-template-columns: 1fr; }
+      .ingredients-grid { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+      nav { display: none; }
+      .section-title { font-size: 28px; }
+      .big-score { font-size: 52px; }
+    }
+    @media (max-width: 600px) {
+      .purchase-type-row { flex-direction: column; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .cta-banner h2 { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announcement-bar">
+  🎉 Free Shipping on Orders $50+ &nbsp;|&nbsp; Subscribe &amp; Save 20% &nbsp;|&nbsp; 30-Day Money-Back Guarantee
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#">SNOW<span>®</span></a>
+    <nav>
+      <a href="#">Whitening</a>
+      <a href="#">Toothpaste</a>
+      <a href="#">Kits</a>
+      <a href="#">Accessories</a>
+      <a href="#">Reviews</a>
+    </nav>
+    <div class="header-actions">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+      </svg>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+      </svg>
+      <button class="cart-btn">Cart (0)</button>
+    </div>
+  </div>
+</header>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <a href="#">Home</a> <span>/</span>
+  <a href="#">Whitening</a> <span>/</span>
+  Purple Teeth Whitening Powder
+</div>
+
+<!-- PRODUCT SECTION -->
+<div class="product-section">
+
+  <!-- GALLERY -->
+  <div class="gallery">
+    <div class="gallery-main">
+      <div class="badge-viral">Viral on TikTok ✨</div>
+      <div class="product-visual">
+        <div class="product-visual-label">PURPLE POWDER</div>
+        <div class="product-visual-sub">Snow® Oral Care</div>
+      </div>
+    </div>
+    <div class="thumbs">
+      <div class="thumb"><div class="thumb-dot"></div></div>
+      <div class="thumb"><div class="thumb-dot" style="background: linear-gradient(135deg,#b588e0,#7a3fa5);"></div></div>
+      <div class="thumb"><div class="thumb-dot" style="background: linear-gradient(135deg,#c9aee8,#9b6fcb);"></div></div>
+      <div class="thumb"><div class="thumb-dot" style="background: linear-gradient(135deg,#e8daf5,#c9b8e8);"></div></div>
+    </div>
+  </div>
+
+  <!-- PRODUCT INFO -->
+  <div class="product-info">
+    <div class="brand-tag">SNOW® Oral Care</div>
+    <h1 class="product-title">Instant Purple Teeth Whitening Powder</h1>
+    <p class="product-subtitle">Color-correcting powder that cancels yellow tones — just like purple shampoo cancels brass in blonde hair. Peroxide-free &amp; Hydroxyapatite-powered.</p>
+
+    <div class="reviews-summary">
+      <div class="stars">★★★★★</div>
+      <span class="review-count">4.8 · 2,400+ Reviews</span>
+    </div>
+
+    <div class="tag-row">
+      <div class="tag">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        Peroxide-Free
+      </div>
+      <div class="tag">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        Hydroxyapatite
+      </div>
+      <div class="tag">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        Sensitive-Safe
+      </div>
+      <div class="tag">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        Travel-Friendly
+      </div>
+    </div>
+
+    <!-- PRICING -->
+    <div class="price-row">
+      <span class="price-current">$29.00</span>
+      <span class="price-original">$39.00</span>
+      <span class="price-badge">Save 26%</span>
+    </div>
+    <p class="affirm-note">or <strong>4 interest-free payments of $7.25</strong> with <strong>Affirm</strong> ⓘ</p>
+
+    <!-- VARIANTS -->
+    <div class="option-label">Size / Pack <span>— Select an option</span></div>
+    <div class="variant-row">
+      <button class="variant-btn active">1 Pack — 18g</button>
+      <button class="variant-btn">
+        2 Pack — 36g
+        <span class="save-tag">Save 15%</span>
+      </button>
+      <button class="variant-btn">
+        3 Pack — 54g
+        <span class="save-tag">Best Value</span>
+      </button>
+    </div>
+
+    <!-- PURCHASE TYPE -->
+    <div class="option-label">Purchase Type</div>
+    <div class="purchase-type-row">
+      <button class="purchase-type-btn">
+        <div class="pt-badge">MOST POPULAR</div>
+        <div class="pt-label">Subscribe &amp; Save 20%</div>
+        <div class="pt-sub">Ships every 30 days · Cancel anytime</div>
+      </button>
+      <button class="purchase-type-btn active">
+        <div style="height:20px;"></div>
+        <div class="pt-label">One-Time Purchase</div>
+        <div class="pt-sub">Ships immediately · No commitment</div>
+      </button>
+    </div>
+
+    <!-- BUTTONS -->
+    <button class="atc-btn">Add to Cart — $29.00</button>
+    <button class="buy-now-btn">Buy Now</button>
+
+    <!-- TRUST BADGES -->
+    <div class="trust-row">
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 01-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 011-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 011.52 0C14.51 3.81 17 5 19 5a1 1 0 011 1z"/></svg>
+        30-Day Guarantee
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h6l2 4v4h-8V8zM5.5 21a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM18.5 21a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/></svg>
+        Free Shipping $50+
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Secure Checkout
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        Expert Support
+      </div>
+    </div>
+
+    <!-- HIGHLIGHTS -->
+    <div class="highlights">
+      <div class="highlight-item">
+        <div class="highlight-icon">💜</div>
+        <div class="highlight-text">
+          <h4>Color-Correcting Technology</h4>
+          <p>Purple pigments neutralize yellow tones on contact — the same science behind purple shampoo for blonde hair, now for your smile.</p>
+        </div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon">🦷</div>
+        <div class="highlight-text">
+          <h4>Works With Any Toothpaste</h4>
+          <p>Just sprinkle a small amount onto your toothpaste or dip a damp brush in. No trays, strips, or extra steps.</p>
+        </div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon">🌿</div>
+        <div class="highlight-text">
+          <h4>Hydroxyapatite (HAp) Formula</h4>
+          <p>HAp is the mineral your enamel is made of. It supports remineralization and strengthens teeth with every use.</p>
+        </div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon">✈️</div>
+        <div class="highlight-text">
+          <h4>Compact &amp; Travel-Friendly</h4>
+          <p>18g jar fits easily in a carry-on. Lavender &amp; Mint flavor for a fresh, clean finish every time.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div style="background: var(--gray-100);">
+  <div class="section">
+    <div class="section-label">How It Works</div>
+    <h2 class="section-title">Bright Smile in 3 Simple Steps</h2>
+    <p class="section-desc">No trays. No strips. No extra appointments. Just add Purple Powder to your existing routine.</p>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h3>Sprinkle or Dip</h3>
+        <p>Sprinkle a small amount of powder onto your wet toothpaste, or lightly dip a damp toothbrush directly into the jar.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h3>Brush for 2 Minutes</h3>
+        <p>Brush thoroughly for two full minutes, covering all tooth surfaces. The purple pigments go to work neutralizing yellow tones immediately.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h3>Rinse &amp; Reveal</h3>
+        <p>Rinse and enjoy a visibly brighter, whiter smile. Use daily or as needed to maintain your results.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COMPARE -->
+<div class="compare-section">
+  <div class="compare-inner">
+    <div class="section-label" style="text-align:center;">Why SNOW</div>
+    <h2 class="section-title">SNOW vs. The Rest</h2>
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th class="snow-col">SNOW® Purple Powder</th>
+          <th>Whitening Strips</th>
+          <th>Charcoal Powder</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Color-Correcting Technology</td>
+          <td><span class="check">✔</span></td>
+          <td><span class="cross">✘</span></td>
+          <td><span class="cross">✘</span></td>
+        </tr>
+        <tr>
+          <td>Works with Any Toothpaste</td>
+          <td><span class="check">✔</span></td>
+          <td><span class="cross">✘</span></td>
+          <td><span class="check">✔</span></td>
+        </tr>
+        <tr>
+          <td>Hydroxyapatite Formula</td>
+          <td><span class="check">✔</span></td>
+          <td><span class="cross">✘</span></td>
+          <td><span class="cross">✘</span></td>
+        </tr>
+        <tr>
+          <td>Peroxide-Free</td>
+          <td><span class="check">✔</span></td>
+          <td><span class="cross">✘</span></td>
+          <td><span class="check">✔</span></td>
+        </tr>
+        <tr>
+          <td>Sensitive-Teeth Safe</td>
+          <td><span class="check">✔</span></td>
+          <td><span class="cross">✘</span></td>
+          <td><span class="cross">✘</span></td>
+        </tr>
+        <tr>
+          <td>Travel-Friendly Jar</td>
+          <td><span class="check">✔</span></td>
+          <td><span class="cross">✘</span></td>
+          <td><span class="check">✔</span></td>
+        </tr>
+        <tr>
+          <td>No Extra Steps / Trays</td>
+          <td><span class="check">✔</span></td>
+          <td><span class="cross">✘</span></td>
+          <td><span class="check">✔</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- INGREDIENTS -->
+<div class="ingredients-section">
+  <div class="section-label" style="text-align:center;">What's Inside</div>
+  <h2 class="section-title">Clean, Purposeful Ingredients</h2>
+  <p class="section-desc">Every ingredient earns its place. No fillers, no harsh peroxides.</p>
+  <div class="ingredients-grid">
+    <div class="key-ingredients">
+      <h3>Key Actives</h3>
+      <p>Clinically studied ingredients chosen to whiten, strengthen, and protect — all without sensitivity.</p>
+      <div class="key-card">
+        <div class="key-card-icon">💎</div>
+        <div>
+          <h4>Hydroxyapatite (HAp)</h4>
+          <p>The primary mineral in tooth enamel. Fills micro-cracks, remineralizes, and strengthens with every brush.</p>
+        </div>
+      </div>
+      <div class="key-card">
+        <div class="key-card-icon">💜</div>
+        <div>
+          <h4>Mica &amp; Titanium Dioxide</h4>
+          <p>Gentle physical brighteners that reflect light and polish away surface stains for an instant luminous finish.</p>
+        </div>
+      </div>
+      <div class="key-card">
+        <div class="key-card-icon">🧂</div>
+        <div>
+          <h4>Sodium Bicarbonate</h4>
+          <p>Classic baking soda works to gently lift stains from coffee, tea, and wine without damaging enamel.</p>
+        </div>
+      </div>
+      <div class="key-card">
+        <div class="key-card-icon">🌱</div>
+        <div>
+          <h4>Xylitol &amp; Eucalyptus Leaf Extract</h4>
+          <p>Natural sweetener and antibacterial botanical that freshen breath and support gum health.</p>
+        </div>
+      </div>
+    </div>
+    <div class="ingredients-list">
+      <h3>Full Ingredient List</h3>
+      <div class="ingredient-item"><strong>Calcium Dihydrogen Phosphate</strong><span>Gentle polishing agent</span></div>
+      <div class="ingredient-item"><strong>Silicon Dioxide</strong><span>Mild abrasive for stain removal</span></div>
+      <div class="ingredient-item"><strong>Calcium Carbonate</strong><span>Natural whitening &amp; polishing</span></div>
+      <div class="ingredient-item"><strong>Hydroxyapatite</strong><span>Enamel-strengthening mineral</span></div>
+      <div class="ingredient-item"><strong>Mica</strong><span>Optical brightening pigment</span></div>
+      <div class="ingredient-item"><strong>Titanium Dioxide</strong><span>Color-correcting white pigment</span></div>
+      <div class="ingredient-item"><strong>L-tert-Leucine</strong><span>Flow agent for smooth texture</span></div>
+      <div class="ingredient-item"><strong>Sodium Bicarbonate</strong><span>Stain-lifting baking soda</span></div>
+      <div class="ingredient-item"><strong>Xylitol</strong><span>Natural sweetener, anti-cavity</span></div>
+      <div class="ingredient-item"><strong>Xanthan Gum</strong><span>Texture &amp; consistency</span></div>
+      <div class="ingredient-item"><strong>Magnesium Stearate</strong><span>Anti-caking agent</span></div>
+      <div class="ingredient-item"><strong>Oat Starch</strong><span>Soothing skin conditioning</span></div>
+      <div class="ingredient-item"><strong>Theobroma Cacao Extract</strong><span>Antibacterial botanical</span></div>
+      <div class="ingredient-item"><strong>Eucalyptus Globulus Leaf Extract</strong><span>Antibacterial freshener</span></div>
+      <div class="ingredient-item"><strong>Magnolia Acuminata Bark Extract</strong><span>Anti-inflammatory botanical</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<div class="reviews-section">
+  <div class="reviews-inner">
+    <div class="section-label">Customer Reviews</div>
+    <div class="reviews-header">
+      <div class="overall-score">
+        <div class="big-score">4.8</div>
+        <div class="score-details">
+          <div class="stars">★★★★★</div>
+          <p>Based on 2,400+ reviews</p>
+        </div>
+      </div>
+      <button style="background:var(--purple);color:white;border:none;padding:12px 28px;border-radius:50px;font-size:14px;font-weight:700;cursor:pointer;">Write a Review</button>
+    </div>
+    <div class="review-cards">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <h4>"Actually Works — No Strips Needed!"</h4>
+        <p>"I don't have to put those strips on my teeth anymore. I just brush with this purple powder and my teeth turn white! So convenient and it really works after just a few uses."</p>
+        <div class="reviewer">Sarah M. <span class="verified">✔ Verified Purchase</span></div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <h4>"Perfect for Travel"</h4>
+        <p>"It is compact and travel-friendly but packs a punch with performance. I've tried many whitening products and this is by far the easiest to use. Takes seconds to add to my regular routine."</p>
+        <div class="reviewer">James T. <span class="verified">✔ Verified Purchase</span></div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <h4>"Gentle on Sensitive Teeth"</h4>
+        <p>"I have really sensitive teeth and every other whitening product makes them ache. This powder is completely pain-free and I can already see a difference after one week. The lavender mint taste is lovely."</p>
+        <div class="reviewer">Melissa R. <span class="verified">✔ Verified Purchase</span></div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <h4>"Love the Color-Correcting Effect"</h4>
+        <p>"The science makes so much sense — yellow and purple cancel each other out, just like with hair. I noticed my teeth looked less yellow immediately. I'm obsessed with this product."</p>
+        <div class="reviewer">Priya K. <span class="verified">✔ Verified Purchase</span></div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★☆</div>
+        <h4>"Great Results, Reordering!"</h4>
+        <p>"My coffee stains are noticeably lighter after 2 weeks of daily use. I ran out and ordered 3 more jars. Only thing — the jar is small so make sure you get the multi-pack to save money."</p>
+        <div class="reviewer">Derek W. <span class="verified">✔ Verified Purchase</span></div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <h4>"Saw It on TikTok, Not Disappointed"</h4>
+        <p>"TikTok made me buy it and I'm so glad I did. Brighter smile in literally one use. I've recommended it to everyone I know. Stocking up on the 3-pack now."</p>
+        <div class="reviewer">Alexis B. <span class="verified">✔ Verified Purchase</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div class="faq-section">
+  <div class="section-label" style="text-align:center;">FAQ</div>
+  <h2 class="section-title" style="margin-bottom:36px;">Got Questions?</h2>
+
+  <div class="faq-item">
+    <div class="faq-q">How is this different from regular whitening powder?</div>
+    <div class="faq-a">Most whitening powders use abrasives or peroxides to bleach teeth. SNOW Purple Powder adds color-correcting purple pigments that optically cancel yellow tones, the same way purple shampoo cancels brassiness in blonde hair. It works on contact and doesn't require peroxides.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">Is it safe for sensitive teeth?</div>
+    <div class="faq-a">Yes. The formula is 100% peroxide-free, which is the primary cause of tooth sensitivity from whitening products. Hydroxyapatite actually helps remineralize enamel, making your teeth stronger over time.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">How do I use it?</div>
+    <div class="faq-a">Sprinkle a small amount onto your toothpaste, or lightly dip a damp toothbrush into the jar. Brush for two minutes as normal, then rinse. Use daily for best results or as needed for a quick brightness boost.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">Can I use it with any toothpaste?</div>
+    <div class="faq-a">Absolutely. That's the beauty of it — it's a booster that works on top of whichever toothpaste you already love. No need to change your routine.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">How long does one jar last?</div>
+    <div class="faq-a">One 18g jar lasts approximately 30 days with daily use. We recommend the 3-pack for the best per-jar value and to keep a consistent supply going.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">Is there a money-back guarantee?</div>
+    <div class="faq-a">Yes. We offer a 30-day money-back guarantee. If you're not completely satisfied with your results, contact our support team for a full refund — no questions asked.</div>
+  </div>
+</div>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <h2>Start Brightening Your Smile Today</h2>
+  <p>Join over 2 million customers who trust SNOW® for a brighter, healthier smile. Free shipping on orders $50+.</p>
+  <button class="cta-banner-btn">Shop Purple Powder →</button>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="logo">SNOW<span style="color:var(--purple);">®</span></span>
+      <p>Premium oral care products designed for real results. Trusted by 2M+ customers worldwide.</p>
+    </div>
+    <div>
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#">Whitening Powder</a></li>
+        <li><a href="#">Whitening Strips</a></li>
+        <li><a href="#">Whitening Kits</a></li>
+        <li><a href="#">Toothpaste</a></li>
+        <li><a href="#">Accessories</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Help</h4>
+      <ul>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Shipping Info</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Track Order</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Reviews</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#">Affiliates</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 SNOW® Oral Care. All rights reserved.</span>
+    <span>Made with ❤️ in the USA</span>
+  </div>
+</footer>
+
+<script>
+  // Variant switching
+  document.querySelectorAll('.variant-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.variant-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  // Purchase type switching
+  document.querySelectorAll('.purchase-type-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.purchase-type-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  // Thumbnail switching
+  document.querySelectorAll('.thumb').forEach((thumb, i) => {
+    thumb.addEventListener('click', () => {
+      document.querySelectorAll('.thumb').forEach(t => t.style.borderColor = 'transparent');
+      thumb.style.borderColor = 'var(--purple)';
+    });
+  });
+
+  // Add to cart feedback
+  document.querySelector('.atc-btn').addEventListener('click', function() {
+    const orig = this.textContent;
+    this.textContent = '✔ Added to Cart!';
+    this.style.background = '#3a8a5e';
+    setTimeout(() => {
+      this.textContent = orig;
+      this.style.background = '';
+    }, 2000);
+  });
+</script>
+</body>
+</html>
